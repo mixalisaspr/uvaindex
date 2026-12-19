@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Knowledge Base (learn/*.html and <lang>/learn/*.html), the
-generated regions of the hand-written pages, sitemap.xml and sw.js from
-content/ + templates/.
+generated regions of the hand-written pages, sitemap.xml, llms.txt and sw.js
+from content/ + templates/.
 
 Usage:
   python3 scripts/build_kb.py            # regenerate and write files
@@ -1005,6 +1005,68 @@ def render_sitemap(ctx: Site, pages: list[tuple]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def md_link_text(text: str) -> str:
+    return text.replace("[", "(").replace("]", ")")
+
+
+def render_llms_txt(ctx: Site, articles_by_lang: dict[str, list[dict]], errors: list[str]) -> str:
+    """llms.txt (https://llmstxt.org/): a Markdown map of the site for
+    language models and answer engines — what the site is, the facts it
+    stands on, and every English article with its description, grouped into
+    the sections set by "llms_sections" in content/site.json. An article goes
+    in the section that lists its first tag.
+
+    The "Key facts" in templates/llms.tmpl.txt are written by hand: keep them
+    in step with the model (INDEX_DIVISOR and BANDS in js/uva.js) and the
+    Knowledge Base."""
+    site = ctx.site
+    english = sorted(articles_by_lang["en"], key=hub_sort_key)
+    sections = [(s["title"], set(s["tags"]), []) for s in site.get("llms_sections", [])]
+    for a in english:
+        first = a["tags"][0] if a["tags"] else None
+        for _title, tags, items in sections:
+            if first in tags:
+                items.append(a)
+                break
+        else:
+            errors.append(
+                f"{a['_path']}: its first tag '{first}' is in no \"llms_sections\" entry in content/site.json"
+            )
+
+    blocks = []
+    for title, _tags, items in sections:
+        if not items:
+            continue
+        lines = [f"## {title}", ""]
+        lines += [
+            f"- [{md_link_text(a['headline'])}]({ctx.abs_url('en', ('article', a['slug']))}): {a['description']}"
+            for a in items
+        ]
+        blocks.append("\n".join(lines))
+
+    translations = []
+    total = len(english)
+    for code, S in ctx.langs.items():
+        if code == "en" or not ctx.has(code, ("calc",)):
+            continue
+        note = f"The calculator, About and widget pages in {S['native_name']} ({S['hreflang']})"
+        live = articles_by_lang.get(code, [])
+        if live:
+            note += f"; Knowledge Base at {ctx.abs_url(code, ('hub',))} ({len(live)} of {total} articles translated)"
+        translations.append(f"- [{md_link_text(S['native_name'])}: {md_link_text(S['nav']['calc'])}]({ctx.abs_url(code, ('calc',))}): {note}.")
+
+    S_en = ctx.langs["en"]
+    return load_template("llms.tmpl.txt").substitute(
+        SITE_URL=ctx.url,
+        SITE_HOST=ctx.url.split("://", 1)[-1],
+        LANGUAGE_NAMES=", ".join(S["native_name"] for S in ctx.langs.values()),
+        UPDATED=max(a["date_modified"] for a in english),
+        KB_DESCRIPTION=S_en["hub"]["collection_description"],
+        KB_SECTIONS="\n\n".join(blocks),
+        TRANSLATIONS="\n".join(translations),
+    )
+
+
 def compute_shell(ctx: Site, english: list[dict], tag_counts: list[tuple]) -> list[str]:
     """What the service worker precaches: the app (every language's three
     hand-written pages) plus the English Knowledge Base. Translated articles
@@ -1212,6 +1274,7 @@ def build(check: bool, partial: bool = False) -> int:
                 sitemap_pages.append((code, ("tag", tag), lastmod))
 
     rendered[ROOT / "sitemap.xml"] = render_sitemap(ctx, sitemap_pages)
+    rendered[ROOT / "llms.txt"] = render_llms_txt(ctx, articles_by_lang, errors)
 
     # Last: the cache name hashes every other shell file's final content.
     shell = compute_shell(ctx, english, tag_counts_by_lang["en"])
@@ -1258,7 +1321,7 @@ def build(check: bool, partial: bool = False) -> int:
         if drift:
             print(f"\n{len(drift)} file(s) out of date. Run `python3 scripts/build_kb.py` and commit the result.", file=sys.stderr)
             return 1
-        print("Generated pages, sitemap.xml and sw.js are up to date.")
+        print("Generated pages, sitemap.xml, llms.txt and sw.js are up to date.")
         return 0
 
     results = {"changed": [], "unchanged": []}
