@@ -1,0 +1,33 @@
+# UVA Index
+
+> UVA Index ($SITE_HOST) is a free, open-source (MIT License) web calculator that estimates the ultraviolet A (UVA, 315–400 nm) irradiance reaching the ground, in W/m², for any place and time, and shows it on a 0–11+ UVA Index scale. Its Knowledge Base explains UVA radiation in plain English, with cited sources.
+
+Key facts:
+
+- The standard UV Index is erythemally weighted (tuned to sunburn), so UVB dominates it: at solar noon about 83% of its value comes from UVB and about 17% from UVA. Yet roughly 95% of the UV reaching the ground is UVA, so a low UV Index can sit alongside a substantial UVA dose.
+- UVA Index = unweighted surface UVA irradiance (≈315–400 nm, in W/m²) ÷ 6. A clear sky with the sun overhead gives about 64–66 W/m² at sea level, a UVA Index of about 11.
+- The bands reuse the WHO UV Index categories: Low 0–2, Moderate 3–5, High 6–7, Very High 8–10, Extreme 11+.
+- There is no official UVA index. No agency publishes one and no common free weather API serves pure UVA, so every reading on the site is a model estimate, not a measurement, and the scale and bands are the site's own choice. Use it alongside the official UV Index, not instead of it. It is educational information, not medical advice.
+- Method: sun position from the NOAA solar position algorithm; clear-sky UVA from a radiative-transfer lookup table computed with the DISORT solver (by sun angle, aerosol optical depth and surface pressure); live Open-Meteo data for cloud, aerosol, altitude and snow, with cloud transmission taken from the ratio of the live UV Index to the clear-sky UV Index. The full method is in "How the UVA Index is calculated" below.
+- Readings are computed in the visitor's browser, so the calculator's HTML contains no number. To send someone to a place, link `$SITE_URL/?lat=<latitude>&lon=<longitude>&name=<place name>` (optionally `&tz=<IANA time zone>` and `&surface=auto|grass|water|sand|snow`).
+- Free and open source: the site, the UVA model, the radiative-transfer table generator and the validation scripts are public on GitHub at https://github.com/mixalisaspr/uvaindex under the MIT License. Anyone can inspect every formula, rerun the validation, reuse the code or propose corrections. There is no sign-up, no paywall and no API key.
+- Languages: $LANGUAGE_NAMES.
+
+Knowledge Base last updated $UPDATED.
+
+## Calculator and site
+
+- [UVA Index calculator]($SITE_URL/): Live UVA Index for any location and time, with a five-day forecast, the daily curve, the span when the UVA Index is Moderate (3) or higher, and every input and model factor shown.
+- [About the UVA Index]($SITE_URL/about.html): Why a UVA-specific index is useful, why it is not an official standard, the editorial and sourcing standards, and how to use it responsibly.
+- [UVA Knowledge Base]($SITE_URL/learn/): $KB_DESCRIPTION
+- [Source code on GitHub](https://github.com/mixalisaspr/uvaindex): The whole site is open source under the MIT License: the calculator, the UVA model, the lookup-table generator, the validation scripts and the Knowledge Base content, with its full edit history.
+- [Full text for language models]($SITE_URL/llms-full.txt): This file plus the full text of the About page and every English Knowledge Base article, with FAQs and sources, in one Markdown file.
+
+$KB_SECTIONS
+
+## Optional
+
+- [Free UVA Index widget]($SITE_URL/widget.html): A live UVA Index for any place that site owners can embed with one copy-and-paste snippet. No sign-up, no API key, no cookies.
+- [Browse the Knowledge Base by topic]($SITE_URL/learn/tags/): Articles grouped by topic.
+- [Sitemap]($SITE_URL/sitemap.xml): Every page in every language, with translations as hreflang alternates.
+$TRANSLATIONS

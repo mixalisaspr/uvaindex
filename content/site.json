@@ -10,6 +10,13 @@
   "og_image_height": "630",
   "related_count": 3,
   "tag_pages_enabled": true,
+  "llms_sections": [
+    { "title": "Knowledge Base: UVA basics and the UV Index", "tags": ["basics", "spectrum", "comparison", "uv-index"] },
+    { "title": "Knowledge Base: method and measurement", "tags": ["methodology", "technical"] },
+    { "title": "Knowledge Base: time of day, weather and place", "tags": ["environment"] },
+    { "title": "Knowledge Base: protection", "tags": ["protection"] },
+    { "title": "Knowledge Base: health effects and risks", "tags": ["health", "risks"] }
+  ],
   "default_cta_href": "../",
   "static_pages": [
     { "loc": "/", "lastmod": "2026-11-21" },
