@@ -1,0 +1,7 @@
+$INTRO
+
+This file is the full text of the About page and of every English Knowledge Base article on $SITE_HOST, with each article's frequently asked questions and numbered sources, for language models and answer engines. The shorter index, with links to the translated sites, is at $SITE_URL/llms.txt. UVA Index is free and open source under the MIT License: https://github.com/mixalisaspr/uvaindex
+
+$ABOUT
+
+$ARTICLES

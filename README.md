@@ -112,7 +112,7 @@ tests/         # unit tests (node --test, no dependencies)
 learn/         # Knowledge Base: GENERATED educational articles about UVA (see below)
 es/ fr/ de/ it/ ja/ zh/  # the site in other languages (see Languages below)
 content/       # Knowledge Base source content + site config (see below)
-templates/     # HTML/JS/text templates used to generate learn/, sitemap.xml, llms.txt, sw.js
+templates/     # HTML/JS/text templates used to generate learn/, sitemap.xml, llms*.txt, sw.js
 scripts/       # build_kb.py (Knowledge Base), build_lut.py (clear-sky table),
                # validate.mjs (model vs reference data), i18n_check.py
                # (translations vs their English source)
@@ -122,6 +122,7 @@ og-image.png   # 1200x630 Open Graph / Twitter card image (rasterized from the S
 robots.txt     # crawler directives + sitemap pointer
 sitemap.xml    # GENERATED sitemap (calculator + knowledge-base pages) for search engines
 llms.txt       # GENERATED Markdown site map for language models / answer engines (llmstxt.org)
+llms-full.txt  # GENERATED full text of About + every English article, as Markdown
 ```
 
 ## Knowledge Base
@@ -131,7 +132,7 @@ plain English and supports the calculator's premise. It reuses `styles.css` and
 the root service worker (so the articles also work offline).
 
 `learn/*.html`, `learn/index.html`, `learn/tags/*` (and the same under each
-`<lang>/learn/`), `sitemap.xml`, `llms.txt`, `sw.js` and
+`<lang>/learn/`), `sitemap.xml`, `llms.txt`, `llms-full.txt`, `sw.js` and
 the primary `<nav>` inside `index.html` and `about.html`
 are **generated** by `scripts/build_kb.py` (standard-library Python only, no
 new dependency) from source content in `content/learn/*.html` — one file per
@@ -144,7 +145,8 @@ service-worker cache in sync as articles are added:
 content/site.json          # site-wide constants (URL, GA id, tag vocabulary, related-count, ...)
 content/learn/_template.html # starting point for a new article
 content/learn/<slug>.html    # one file per article: JSON meta header + body HTML
-scripts/build_kb.py          # generator: content/ -> learn/, sitemap.xml, llms.txt, sw.js
+scripts/build_kb.py          # generator: content/ -> learn/, sitemap.xml, llms*.txt, sw.js
+scripts/html_to_md.py        # article HTML -> Markdown, for llms-full.txt
 ```
 
 The pages carrying the primary navigation — `index.html`, `about.html`,
@@ -165,7 +167,13 @@ facts behind the UVA Index and every English article with its description.
 Its text is in `templates/llms.tmpl.txt` (the key facts are hand-written, so
 keep them in step with `js/uva.js`); the article list is generated, grouped
 into the sections set by `llms_sections` in `content/site.json` by each
-article's first tag.
+article's first tag. `llms-full.txt` repeats its introduction and then gives
+the full text of the About page and every English article, with its FAQ and
+sources, as Markdown, so a model can read the whole site in one request. It
+copies the About page's `<article class="prose">`, so re-run the build after
+editing `about.html` too. Neither file is in the sitemap: they are for
+language models, not search results, and crawlers that read them look for
+them at the site root.
 
 To add an article, see [Adding a Knowledge Base article](CONTRIBUTING.md#adding-a-knowledge-base-article)
 in CONTRIBUTING.md. In short: copy `content/learn/_template.html`, fill it in,

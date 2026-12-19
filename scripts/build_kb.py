@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Knowledge Base (learn/*.html and <lang>/learn/*.html), the
-generated regions of the hand-written pages, sitemap.xml, llms.txt and sw.js
-from content/ + templates/.
+generated regions of the hand-written pages, sitemap.xml, llms.txt,
+llms-full.txt and sw.js from content/ + templates/.
 
 Usage:
   python3 scripts/build_kb.py            # regenerate and write files
@@ -57,6 +57,7 @@ TEMPLATES_DIR = ROOT / "templates"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i18n_check  # noqa: E402  (sibling script: translation parity checks)
+import html_to_md  # noqa: E402  (sibling script: article HTML -> Markdown for llms-full.txt)
 
 META_RE = re.compile(r"\A<!--meta\s*\n(?P<json>.*?)\n-->\s*\n?", re.DOTALL)
 
@@ -1067,6 +1068,50 @@ def render_llms_txt(ctx: Site, articles_by_lang: dict[str, list[dict]], errors: 
     )
 
 
+H1_RE = re.compile(r"\s*<h1[^>]*>.*?</h1>\s*", re.DOTALL)
+PROSE_RE = re.compile(r'<article class="prose">(.*?)</article>', re.DOTALL)
+
+
+def render_llms_full_txt(ctx: Site, llms_txt: str, english: list[dict], errors: list[str]) -> str:
+    """llms-full.txt: llms.txt's introduction, then the full text of the
+    About page and of every English article (with its FAQ and sources) as
+    Markdown, in Knowledge Base order."""
+    S = ctx.langs["en"]
+    intro = llms_txt.split("\n## ", 1)[0].rstrip()
+
+    about_url = ctx.abs_url("en", ("about",))
+    m = PROSE_RE.search((ROOT / "about.html").read_text(encoding="utf-8"))
+    if not m:
+        errors.append('about.html: no <article class="prose"> to copy into llms-full.txt')
+        about = ""
+    else:
+        about = f"{html_to_md.to_markdown(m.group(1), about_url, heading_shift=1)}"
+        about = about.replace("\n", f"\n\nURL: {about_url}\n", 1) if about.startswith("## ") else about
+
+    parts = []
+    for a in sorted(english, key=hub_sort_key):
+        url = ctx.abs_url("en", ("article", a["slug"]))
+        topics = ", ".join(S["tags"].get(t, t) for t in a["tags"])
+        lines = [f"## {a['headline']}", "", f"URL: {url}"]
+        if topics:
+            lines.append(f"Topics: {topics}")
+        lines += ["", html_to_md.to_markdown(H1_RE.sub("", a["_body"], count=1), url, heading_shift=1)]
+        if a["faq"]:
+            lines += ["", "### Frequently asked questions"]
+            for qa in a["faq"]:
+                lines += ["", f"**{qa['question'].strip()}**", "", qa["answer"].strip()]
+        lines += ["", html_to_md.to_markdown(render_sources_block(a, S), url, heading_shift=1)]
+        parts.append("\n".join(lines))
+
+    return load_template("llms-full.tmpl.txt").substitute(
+        INTRO=intro,
+        SITE_URL=ctx.url,
+        SITE_HOST=ctx.url.split("://", 1)[-1],
+        ABOUT=about,
+        ARTICLES="\n\n".join(parts),
+    )
+
+
 def compute_shell(ctx: Site, english: list[dict], tag_counts: list[tuple]) -> list[str]:
     """What the service worker precaches: the app (every language's three
     hand-written pages) plus the English Knowledge Base. Translated articles
@@ -1275,6 +1320,7 @@ def build(check: bool, partial: bool = False) -> int:
 
     rendered[ROOT / "sitemap.xml"] = render_sitemap(ctx, sitemap_pages)
     rendered[ROOT / "llms.txt"] = render_llms_txt(ctx, articles_by_lang, errors)
+    rendered[ROOT / "llms-full.txt"] = render_llms_full_txt(ctx, rendered[ROOT / "llms.txt"], articles_by_lang["en"], errors)
 
     # Last: the cache name hashes every other shell file's final content.
     shell = compute_shell(ctx, english, tag_counts_by_lang["en"])
@@ -1321,7 +1367,7 @@ def build(check: bool, partial: bool = False) -> int:
         if drift:
             print(f"\n{len(drift)} file(s) out of date. Run `python3 scripts/build_kb.py` and commit the result.", file=sys.stderr)
             return 1
-        print("Generated pages, sitemap.xml, llms.txt and sw.js are up to date.")
+        print("Generated pages, sitemap.xml, llms.txt, llms-full.txt and sw.js are up to date.")
         return 0
 
     results = {"changed": [], "unchanged": []}

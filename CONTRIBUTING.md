@@ -42,8 +42,8 @@ The Knowledge Base is generated from `content/learn/*.html` by
 `scripts/build_kb.py` — a small, dependency-free (stdlib-only Python) script.
 You author one structured content file; the script regenerates every
 `learn/*.html` page, `learn/index.html`, `learn/tags/*`, `sitemap.xml`,
-`llms.txt` and `sw.js` from it. `learn/*.html`, `sitemap.xml`, `llms.txt` and
-`sw.js` are generated
+`llms.txt`, `llms-full.txt` and `sw.js` from it. `learn/*.html`,
+`sitemap.xml`, `llms.txt`, `llms-full.txt` and `sw.js` are generated
 output — don't hand-edit them, your changes will be overwritten. The same
 applies to the primary `<nav>` in `index.html`, `about.html` and
 `widget.html`: it is
@@ -67,7 +67,8 @@ To add an article:
    standard or agency page itself — and only cite what you have checked
    actually says what the sentence claims.
 4. Run `python3 scripts/build_kb.py` and review the diff — it updates every
-   generated file for you, including the sitemap, `llms.txt` and the
+   generated file for you, including the sitemap, `llms.txt`,
+   `llms-full.txt` and the
    service-worker cache. If the article's first tag is a new one, add it to a
    section in `llms_sections` in `content/site.json`, which sorts articles
    into the sections of `llms.txt`.
