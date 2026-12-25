@@ -508,5 +508,33 @@
     "title": "NOAA Solar Calculator and solar position calculation details",
     "publisher": "NOAA Global Monitoring Laboratory",
     "url": "https://gml.noaa.gov/grad/solcalc/"
+  },
+  "heisler2003": {
+    "authors": "Heisler GM, Grant RH, Gao W",
+    "year": "2003",
+    "title": "Individual- and scattered-tree influences on ultraviolet irradiance",
+    "publisher": "Agricultural and Forest Meteorology 120(1–4):113–126",
+    "url": "https://research.fs.usda.gov/treesearch/7010"
+  },
+  "parisi2000": {
+    "authors": "Parisi AV, Kimlin MG, Wong JCF, Wilson M",
+    "year": "2000",
+    "title": "Diffuse component of solar ultraviolet radiation in tree shade",
+    "publisher": "Journal of Photochemistry and Photobiology B: Biology 54(2–3):116–120",
+    "url": "https://doi.org/10.1016/S1011-1344(00)00003-8"
+  },
+  "utrillas2010": {
+    "authors": "Utrillas MP, Martínez-Lozano JA, Nuñez M",
+    "year": "2010",
+    "title": "Ultraviolet radiation protection by a beach umbrella",
+    "publisher": "Photochemistry and Photobiology 86(2):449–456",
+    "url": "https://doi.org/10.1111/j.1751-1097.2009.00677.x"
+  },
+  "ouyang2017walls": {
+    "authors": "Ou-Yang H, Shyr T",
+    "year": "2017",
+    "title": "Sun protection by umbrellas and walls",
+    "publisher": "Photochemical & Photobiological Sciences 16:1537",
+    "url": "https://doi.org/10.1039/C7PP00214A"
   }
 }

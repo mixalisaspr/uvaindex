@@ -19,7 +19,7 @@
 // SHELL is derived from content/site.json and content/learn/*.html; CACHE is
 // a hash of SHELL *and the contents of every file in it*.
 
-const CACHE = 'uvaindex-shell-22d1c23eaa';
+const CACHE = 'uvaindex-shell-3440a60882';
 
 const SHELL = [
     "./",
@@ -79,6 +79,7 @@ const SHELL = [
     "./learn/do-you-need-sunscreen-every-day.html",
     "./learn/does-clothing-block-uva.html",
     "./learn/does-glass-block-uva.html",
+    "./learn/does-shade-block-uva.html",
     "./learn/does-uva-change-with-the-seasons.html",
     "./learn/does-uva-damage-hair.html",
     "./learn/does-uva-tan-or-burn.html",

@@ -13,7 +13,7 @@ Key facts:
 - Free and open source: the site, the UVA model, the radiative-transfer table generator and the validation scripts are public on GitHub at https://github.com/mixalisaspr/uvaindex under the MIT License. Anyone can inspect every formula, rerun the validation, reuse the code or propose corrections. There is no sign-up, no paywall and no API key.
 - Languages: English, Español, Français, Deutsch, Italiano, 日本語, 简体中文.
 
-Knowledge Base last updated 2026-11-28.
+Knowledge Base last updated 2026-12-25.
 
 ## Calculator and site
 
@@ -54,6 +54,7 @@ Knowledge Base last updated 2026-11-28.
 - [Mineral vs chemical sunscreen: which is better for UVA?](https://uvaindex.org/learn/mineral-vs-chemical-sunscreen-uva.html): Zinc oxide, titanium dioxide and organic filters compared on UVA coverage, photostability, white cast, sensitive skin, reef rules and absorption. Why the 'mineral reflects, chemical absorbs' story is mostly wrong, and how to choose.
 - [Sun protection for babies and children](https://uvaindex.org/learn/sun-protection-for-children-and-babies.html): Why children's skin and eyes are more vulnerable to UV, when babies can use sunscreen, which sunscreen to choose for kids, and the shade, clothing, hat and sunglasses habits that matter more. Plus the '80% of lifetime exposure before 18' myth.
 - [Do you need sunscreen every day?](https://uvaindex.org/learn/do-you-need-sunscreen-every-day.html): Whether daily sunscreen is worth it depends on how much UVA you actually get, not on the weather or the UV Index alone. A situation-by-situation guide — cloudy days, winter, working by a window, driving, screens, darker skin — and the evidence from the daily-sunscreen trial.
+- [Does shade block UVA? What trees and umbrellas really stop](https://uvaindex.org/learn/does-shade-block-uva.html): Shade stops the direct sun but not the UVA scattered by the sky. Measured figures for tree shade, beach umbrellas and forest, why shade looks safer than it is, and how to judge it by how much sky you can see.
 
 ## Knowledge Base: health effects and risks
 
@@ -73,9 +74,9 @@ Knowledge Base last updated 2026-11-28.
 - [Free UVA Index widget](https://uvaindex.org/widget.html): A live UVA Index for any place that site owners can embed with one copy-and-paste snippet. No sign-up, no API key, no cookies.
 - [Browse the Knowledge Base by topic](https://uvaindex.org/learn/tags/): Articles grouped by topic.
 - [Sitemap](https://uvaindex.org/sitemap.xml): Every page in every language, with translations as hreflang alternates.
-- [Español: Calculadora del índice UVA](https://uvaindex.org/es/): The calculator, About and widget pages in Español (es); Knowledge Base at https://uvaindex.org/es/learn/ (30 of 30 articles translated).
-- [Français: Calculateur d'indice UVA](https://uvaindex.org/fr/): The calculator, About and widget pages in Français (fr); Knowledge Base at https://uvaindex.org/fr/learn/ (30 of 30 articles translated).
-- [Deutsch: UVA-Index-Rechner](https://uvaindex.org/de/): The calculator, About and widget pages in Deutsch (de); Knowledge Base at https://uvaindex.org/de/learn/ (30 of 30 articles translated).
-- [Italiano: Calcolatore dell'indice UVA](https://uvaindex.org/it/): The calculator, About and widget pages in Italiano (it); Knowledge Base at https://uvaindex.org/it/learn/ (30 of 30 articles translated).
-- [日本語: UVA指数計算ツール](https://uvaindex.org/ja/): The calculator, About and widget pages in 日本語 (ja); Knowledge Base at https://uvaindex.org/ja/learn/ (30 of 30 articles translated).
-- [简体中文: UVA 指数计算器](https://uvaindex.org/zh/): The calculator, About and widget pages in 简体中文 (zh-Hans); Knowledge Base at https://uvaindex.org/zh/learn/ (30 of 30 articles translated).
+- [Español: Calculadora del índice UVA](https://uvaindex.org/es/): The calculator, About and widget pages in Español (es); Knowledge Base at https://uvaindex.org/es/learn/ (31 of 31 articles translated).
+- [Français: Calculateur d'indice UVA](https://uvaindex.org/fr/): The calculator, About and widget pages in Français (fr); Knowledge Base at https://uvaindex.org/fr/learn/ (31 of 31 articles translated).
+- [Deutsch: UVA-Index-Rechner](https://uvaindex.org/de/): The calculator, About and widget pages in Deutsch (de); Knowledge Base at https://uvaindex.org/de/learn/ (31 of 31 articles translated).
+- [Italiano: Calcolatore dell'indice UVA](https://uvaindex.org/it/): The calculator, About and widget pages in Italiano (it); Knowledge Base at https://uvaindex.org/it/learn/ (31 of 31 articles translated).
+- [日本語: UVA指数計算ツール](https://uvaindex.org/ja/): The calculator, About and widget pages in 日本語 (ja); Knowledge Base at https://uvaindex.org/ja/learn/ (31 of 31 articles translated).
+- [简体中文: UVA 指数计算器](https://uvaindex.org/zh/): The calculator, About and widget pages in 简体中文 (zh-Hans); Knowledge Base at https://uvaindex.org/zh/learn/ (31 of 31 articles translated).
