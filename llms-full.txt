@@ -13,7 +13,7 @@ Key facts:
 - Free and open source: the site, the UVA model, the radiative-transfer table generator and the validation scripts are public on GitHub at https://github.com/mixalisaspr/uvaindex under the MIT License. Anyone can inspect every formula, rerun the validation, reuse the code or propose corrections. There is no sign-up, no paywall and no API key.
 - Languages: English, Español, Français, Deutsch, Italiano, 日本語, 简体中文.
 
-Knowledge Base last updated 2026-11-28.
+Knowledge Base last updated 2026-12-25.
 
 This file is the full text of the About page and of every English Knowledge Base article on uvaindex.org, with each article's frequently asked questions and numbered sources, for language models and answer engines. The shorter index, with links to the translated sites, is at https://uvaindex.org/llms.txt. UVA Index is free and open source under the MIT License: https://github.com/mixalisaspr/uvaindex
 
@@ -1161,7 +1161,7 @@ This is why **photokeratitis** — snow blindness, effectively sunburn of the co
 
 Sand at 15–25% is far below snow, but beach exposure has its own geometry. Reflected UV from sand strikes the underside of a beach umbrella and is scattered down onto whoever is beneath it, and [a large share of UVA is diffuse skylight](https://uvaindex.org/learn/uva-on-cloudy-days.html) that an umbrella does not intercept at all. Measurements of beach umbrellas typically find they cut ultraviolet by only about **half to three-quarters** — useful, but nowhere near the near-total protection people assume they are getting when they move into shade. In a randomised trial on a beach, people relying on an umbrella alone recorded 142 sunburned body sites between them, against 17 in the group using SPF 100 sunscreen — and neither method prevented sunburn completely.[2]
 
-The same logic applies to the shade of a single tree, a parasol or a patio umbrella. Shade blocks the direct beam. It does relatively little about the sky, and nothing about the ground.
+The same logic applies to [the shade of a single tree](https://uvaindex.org/learn/does-shade-block-uva.html), a parasol or a patio umbrella. Shade blocks the direct beam. It does relatively little about the sky, and nothing about the ground.
 
 ### How the UVA Index models albedo
 
@@ -1205,7 +1205,7 @@ Because the ultraviolet is arriving from below. Direct sun never reaches the und
 1. [Global Solar UV Index: A Practical Guide](https://www.who.int/publications/i/item/9241590076). *World Health Organization, WMO, UNEP and ICNIRP*, 2002.
 2. Ou-Yang H, Jiang LI, Meyer K, Wang SQ, Farberg AS, Rigel DS (2017). [Sun protection by beach umbrella vs sunscreen with a high sun protection factor: a randomized clinical trial](https://pubmed.ncbi.nlm.nih.gov/28114650/). *JAMA Dermatology 153(3):304–308*.
 
-Last reviewed 16 November 2026. Spotted an error or a better source? [Tell us on GitHub](https://github.com/mixalisaspr/uvaindex/issues).
+Last reviewed 25 December 2026. Spotted an error or a better source? [Tell us on GitHub](https://github.com/mixalisaspr/uvaindex/issues).
 
 ## Does glass block UVA? Windows, cars and UV film
 
@@ -3014,3 +3014,83 @@ The UV Index is weighted by how strongly each wavelength causes sunburn, so it i
 17. Webb AR, Kline L, Holick MF (1988). [Influence of season and latitude on the cutaneous synthesis of vitamin D3: exposure to winter sunlight in Boston and Edmonton will not promote vitamin D3 synthesis in human skin](https://doi.org/10.1210/jcem-67-2-373). *Journal of Clinical Endocrinology & Metabolism 67(2):373–378*.
 
 Last reviewed 28 November 2026. Spotted an error or a better source? [Tell us on GitHub](https://github.com/mixalisaspr/uvaindex/issues).
+
+## Does shade block UVA? What trees and umbrellas really stop
+
+URL: https://uvaindex.org/learn/does-shade-block-uva.html
+Topics: Protection, Conditions & environment
+
+Shade blocks part of the UVA, and usually less than it seems to. It stops the light coming straight from the sun, but [UVA](https://uvaindex.org/learn/what-is-uva-radiation.html) also reaches you from the rest of the sky. Under a single tree, roughly **40%** of the open-sun UVA can still arrive.
+
+> **The rule to remember:** judge shade by how much sky you can see from it, not by how dark or cool it feels. The more open sky in view, the more UVA you are getting.
+
+### Why UVA gets into the shade
+
+Air molecules scatter ultraviolet strongly, so the whole sky acts as a second, softer source of it. Even on a clear day, around a third to a half of UVA arrives this way when the sun is high, and more when it is low. It is the same reason [UVA stays high on cloudy days](https://uvaindex.org/learn/uva-on-cloudy-days.html).
+
+An umbrella or a tree removes the sun from view but leaves much of the sky. Measurements in tree shade in subtropical Australia found that about 56% of the UVA there was this scattered light,[1] with the rest coming through gaps in the leaves. Bright ground adds a little more, because [sand and snow reflect UVA](https://uvaindex.org/learn/reflected-uva-snow-sand-water.html) into the shade from below.
+
+### How much UVA reaches you in the shade
+
+The last column shows what each kind of shade would leave of a [UVA Index](https://uvaindex.org/learn/uv-index-vs-uva-index.html) of 9 in the open. It is our own arithmetic from the measured shares, so read it as a guide.
+
+| Where you are | UV still arriving | A UVA Index of 9 becomes |
+|---|---|---|
+| Open sun | 100% | 9 |
+| Shade of a single tree[2] | about 40% (UVA) | about 3.6 |
+| Centre of a small beach umbrella[3] | about 34% (UV) | about 3 |
+| Under a dense forest canopy[2] | can fall to 1–2% (UVB) | close to 0 |
+
+Two of these rows are not UVA-only figures: the umbrella study covers ultraviolet in general, and the forest figure is for UVB. The umbrella in question had a radius of 80 cm. A wider one hides more sky, and sitting near the edge of any umbrella hides less.
+
+The most useful number is one your eyes would get wrong. Under that single tree, only about **10%** of the visible light remained, against about 40% of the UVA.[2] The shade looked four times safer than it was.
+
+### UVA or UVB: which does shade block better?
+
+Shade does slightly better against UVA. Shorter wavelengths scatter more, so a larger part of [UVB](https://uvaindex.org/learn/uva-vs-uvb.html) comes from the sky rather than from the sun, and the share of UVB left in tree shade was consistently a little higher than the share of UVA.[2]
+
+That is the opposite of [window glass](https://uvaindex.org/learn/does-glass-block-uva.html), which stops UVB and lets much of the UVA through. So a seat indoors beside a sunny window is not shade as far as UVA is concerned.
+
+### What happened when people relied on an umbrella
+
+In 2014, researchers sent 81 people to a lake beach in Texas for three and a half hours. Half used only a beach umbrella, half only an SPF 100 sunscreen. In the umbrella group **78%** were sunburned, against 25% in the sunscreen group.[4] The study tested one type of umbrella and was partly funded by the maker of the sunscreen, but its main lesson holds for both groups: neither method was enough alone.
+
+A later modelling study by the same lead author estimated that a typical umbrella protects about as much as **SPF 3 to 7** in real use.[5] Sunburn is mostly a UVB effect, so these results describe UVA only indirectly.
+
+### What makes good shade
+
+- **It hides most of the sky.** A deep porch, a covered terrace or a dense group of trees beats a lone parasol.
+- **You are in the middle of it.** Protection drops towards the edge, where more sky comes into view.
+- **The sides are closed too.** A wall, a hedge or a tent side blocks low sky that a roof cannot.
+- **The ground is dark or green.** Grass reflects very little ultraviolet; pale sand and snow reflect much more.
+
+### How to use shade well
+
+- Treat shade as one layer. Add [clothing](https://uvaindex.org/learn/does-clothing-block-uva.html) and a hat, and [broad-spectrum sunscreen](https://uvaindex.org/learn/sunscreen-application-uva-protection.html) on uncovered skin if you are staying a while.
+- Keep your [sunglasses](https://uvaindex.org/learn/uva-and-your-eyes.html) on. Light from the open sky still reaches your eyes in the shade.
+- Move with the shadow. On a long afternoon, the spot that was shaded at noon may be in full sun by three.
+- Check the [UVA Index](https://uvaindex.org/) first. It describes open, unshaded ground, so on a high day even good shade leaves a dose worth covering up for.
+
+### Frequently asked questions
+
+**Does shade block UVA rays?**
+
+Partly. Shade stops the direct beam from the sun, but UVA also arrives scattered from the whole sky. In the shade of a single tree, measurements found about 40% of the open-sun UVA still arriving. Deep shade that hides most of the sky, such as a dense forest, blocks far more.
+
+**Can you get sunburned or tanned in the shade?**
+
+Yes. In a randomised trial at a lake beach in Texas, 78% of the people who relied only on a beach umbrella were sunburned after three and a half hours. Shade slows the exposure down; over a long stay the dose still adds up.
+
+**Do you need sunscreen under an umbrella?**
+
+For more than a short stay, yes. A typical umbrella is estimated to protect about as much as SPF 3 to 7 in real use. Add broad-spectrum sunscreen on uncovered skin, plus clothing and sunglasses.
+
+### Sources
+
+1. Parisi AV, Kimlin MG, Wong JCF, Wilson M (2000). [Diffuse component of solar ultraviolet radiation in tree shade](https://doi.org/10.1016/S1011-1344%2800%2900003-8). *Journal of Photochemistry and Photobiology B: Biology 54(2–3):116–120*.
+2. Heisler GM, Grant RH, Gao W (2003). [Individual- and scattered-tree influences on ultraviolet irradiance](https://research.fs.usda.gov/treesearch/7010). *Agricultural and Forest Meteorology 120(1–4):113–126*.
+3. Utrillas MP, Martínez-Lozano JA, Nuñez M (2010). [Ultraviolet radiation protection by a beach umbrella](https://doi.org/10.1111/j.1751-1097.2009.00677.x). *Photochemistry and Photobiology 86(2):449–456*.
+4. Ou-Yang H, Jiang LI, Meyer K, Wang SQ, Farberg AS, Rigel DS (2017). [Sun protection by beach umbrella vs sunscreen with a high sun protection factor: a randomized clinical trial](https://pubmed.ncbi.nlm.nih.gov/28114650/). *JAMA Dermatology 153(3):304–308*.
+5. Ou-Yang H, Shyr T (2017). [Sun protection by umbrellas and walls](https://doi.org/10.1039/C7PP00214A). *Photochemical & Photobiological Sciences 16:1537*.
+
+Last reviewed 25 December 2026. Spotted an error or a better source? [Tell us on GitHub](https://github.com/mixalisaspr/uvaindex/issues).
